@@ -1,0 +1,6 @@
+{
+  "name": "FILOS - Senior Voice Guardian",
+  "description": "An interactive, voice-first companion and alert dashboard for elderly seniors living alone. Features simulated vocalSTT, emergency monitors (screams, falls), medication trackers, and 7-day family wellness logs.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,35 @@
+# =====================================================
+# FILOS — Netlify Deployment Configuration
+# =====================================================
+# This file tells Netlify how to build and deploy
+# the FILOS web app.
+
+[build]
+  # 1. Pre-generates the Python source file viewer JSON
+  # 2. Builds the React frontend with Vite
+  command = "node scripts/generate-source-json.cjs && npx vite build"
+  publish  = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# ---- API Route Redirects ----
+# Gemini AI chat → Netlify serverless function
+[[redirects]]
+  from   = "/api/gemini/chat"
+  to     = "/.netlify/functions/gemini-chat"
+  status = 200
+
+# Python source code viewer → pre-built static JSON
+[[redirects]]
+  from   = "/api/source-code"
+  to     = "/source-files.json"
+  status = 200
+
+# ---- SPA Fallback ----
+# All other routes go to the React app
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
