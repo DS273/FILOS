@@ -12,7 +12,7 @@
   functions = "netlify/functions"
 
 [build.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "20.19.0"
 
 # ---- API Route Redirects ----
 # Gemini AI chat → Netlify serverless function
